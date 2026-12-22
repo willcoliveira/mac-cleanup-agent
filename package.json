@@ -55,9 +55,6 @@
   ],
   "author": "William Oliveira",
   "license": "MIT",
-  "os": [
-    "darwin"
-  ],
   "engines": {
     "node": ">=22.4.0"
   },

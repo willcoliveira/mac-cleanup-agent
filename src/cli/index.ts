@@ -16,7 +16,7 @@ import type { Platform } from '../platform/types.js';
 import { effectiveRules, loadBuiltinRules, loadUserConfig, loadRuleFile, userConfigPath } from '../rules/loader.js';
 import { RunStore } from '../runs.js';
 import { runScan, runsDirFor } from '../scan.js';
-import { detectEnvironment, fdaGuidance, hasFullDiskAccess, refuseRoot, terminalFromEnv } from '../safety/environment.js';
+import { detectEnvironment, fdaGuidance, hasFullDiskAccess, refuseRoot, refuseUnsupportedOs, terminalFromEnv } from '../safety/environment.js';
 import { type ProtectionContext, validateUnlock } from '../safety/protected.js';
 import { buildSummary } from '../report/summary.js';
 import { renderMarkdown, renderResults, renderTerminal, bold, dim, yellow, red, green } from '../report/text.js';
@@ -540,9 +540,15 @@ program
     process.stdout.write((list.length ? list.join('\n') : 'no runs yet') + '\n');
   });
 
-program.parseAsync(process.argv).catch((e: unknown) => {
-  const code = e instanceof ExitError ? e.code : 1;
-  process.stderr.write(`${red('error')} ${(e as Error).message}\n`);
-  process.exitCode = code;
-});
+const unsupported = refuseUnsupportedOs();
+if (unsupported) {
+  process.stderr.write(`${red('error')} ${unsupported}\n`);
+  process.exitCode = 1;
+} else {
+  program.parseAsync(process.argv).catch((e: unknown) => {
+    const code = e instanceof ExitError ? e.code : 1;
+    process.stderr.write(`${red('error')} ${(e as Error).message}\n`);
+    process.exitCode = code;
+  });
+}
 
