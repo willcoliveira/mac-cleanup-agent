@@ -7,7 +7,7 @@ const faqs = [
   ['What if I approve something by mistake?', 'Everything goes to the Trash first. Until you empty it, use Finder → Trash → Put Back.'],
   ['Why is Docker or my simulator cleanup not in the Trash?', 'Those are removed with the tools themselves (docker image prune, xcrun simctl delete), the only safe way. Dry runs list them separately.'],
   ['How is this different from CleanMyMac or DaisyDisk?', 'It is open source, made for developer and test tooling (node_modules, Docker, simulators, Playwright), never deletes without an approval tied to an exact inventory, and can be driven by Claude in plain language.'],
-  ['Does it work on Intel Macs?', 'Yes. macOS 14 or later, Apple Silicon or Intel.'],
+  ['Does it work on Intel Macs?', 'Yes. macOS 15 or later, Apple Silicon or Intel.'],
   ['How much does the Claude plugin cost in tokens?', 'Quick mode reads one compact summary. Deep mode uses cheaper sub-agents. The final report shows the estimated cost of each phase.'],
 ];
 const jsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };

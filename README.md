@@ -15,7 +15,7 @@ Built for people whose disks fill up for a living: **developers** (node_modules,
 
 ## Requirements
 
-- macOS 14 or later (Apple Silicon or Intel)
+- macOS 15 or later (Apple Silicon or Intel). CI tests macOS 15 and 26; macOS 14 should still work but is no longer tested, because GitHub retired its macOS 14 runners.
 - Node.js 22 or later
 - **Full Disk Access** for your terminal app. Without it macOS hides Downloads, Desktop, the Trash and more, so a scan would miss a big part of your disk. `mac-cleanup-agent doctor` walks you through it, and reminds you to turn it off again when you're done.
 - Optional: [Claude Code](https://code.claude.com) for the guided, conversational cleanup

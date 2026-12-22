@@ -1,5 +1,15 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Requirements now say macOS 15 or later, the oldest release CI can test since GitHub
+  retired its macOS 14 runners; macOS 14 should still work but is no longer tested.
+- The macOS-only check moved from the `"os"` field in package.json to the CLI, which now
+  exits with an error on any other system. The field also stopped npm, and so Dependabot,
+  from installing the project's dependencies on Linux.
+
 ## [1.0.0] - 2026-10-18
 
 First release.
