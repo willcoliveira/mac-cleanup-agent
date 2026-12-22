@@ -75,14 +75,14 @@
     "url": "https://github.com/sponsors/willcoliveira"
   },
   "dependencies": {
-    "commander": "^15.0.0",
+    "commander": "^15.1.0",
     "yaml": "^2.9.0",
     "zod": "^4.4.3"
   },
   "devDependencies": {
-    "@types/node": "^26.1.1",
-    "tsup": "^8.4.0",
-    "typescript": "^5.9.3",
-    "vitest": "^5.0.0"
+    "@types/node": "^26.6.12",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
