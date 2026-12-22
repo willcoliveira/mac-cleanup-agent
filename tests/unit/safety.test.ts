@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { displayLabel, formatBytes, isInside, nfc } from '../../src/core/util.js';
 import { checkProtected, validateUnlock } from '../../src/safety/protected.js';
-import { hasFullDiskAccess, refuseRoot } from '../../src/safety/environment.js';
+import { hasFullDiskAccess, refuseRoot, refuseUnsupportedOs } from '../../src/safety/environment.js';
 import { applyChmodFix, isSensitiveName } from '../../src/security.js';
 import { effectiveRules, loadBuiltinRules } from '../../src/rules/loader.js';
 import { Rule, UserConfig } from '../../src/rules/schema.js';
@@ -68,6 +68,12 @@ describe('environment', () => {
     const fx2 = makeFixture({ env: { SUDO_USER: 'sample' } });
     expect(refuseRoot(fx2.p)).toMatch(/sudo/);
     fx2.cleanup();
+  });
+
+  it('refuses every system but macOS', () => {
+    expect(refuseUnsupportedOs('darwin')).toBeNull();
+    expect(refuseUnsupportedOs('linux')).toMatch(/runs only on macOS \(this system is linux\)/);
+    expect(refuseUnsupportedOs('win32')).toMatch(/runs only on macOS/);
   });
 });
 

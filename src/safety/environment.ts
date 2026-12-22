@@ -81,6 +81,18 @@ export async function detectEnvironment(p: Platform): Promise<Environment> {
 }
 
 /** Refuses root: a cleanup tool running as root could reach other users' data. */
+/**
+ * The tool runs only on macOS. This check replaces the `"os": ["darwin"]`
+ * field in package.json, which also stopped npm from installing the project's
+ * dependencies on Linux (Dependabot runs there).
+ */
+export function refuseUnsupportedOs(os: NodeJS.Platform = process.platform): string | null {
+  if (os !== 'darwin') {
+    return `mac-cleanup-agent runs only on macOS (this system is ${os}).`;
+  }
+  return null;
+}
+
 export function refuseRoot(p: Platform): string | null {
   if (p.uid === 0 || p.env.SUDO_USER) {
     return 'mac-cleanup-agent never runs as root or under sudo. Run it as your normal user.';
