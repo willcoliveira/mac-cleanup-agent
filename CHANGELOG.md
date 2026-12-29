@@ -9,6 +9,9 @@
 - The macOS-only check moved from the `"os"` field in package.json to the CLI, which now
   exits with an error on any other system. The field also stopped npm, and so Dependabot,
   from installing the project's dependencies on Linux.
+- TypeScript 7.1.2 for the build, and the docs site resolves `css-select` 7 with `domutils`
+  4.1.2, which fixes the six `domutils` advisories of December 2026 (build-time only; the
+  npm package does not depend on it).
 
 ## [1.0.0] - 2026-10-18
 
